@@ -292,6 +292,9 @@ app.get("/applications", async (req, res) => {
     if (userId) {
       query.userId = userId;
     }
+    if(req.query.jobId) {
+      query.jobId = req.query.jobId;
+    }
     const cursor = applications.find(query);
     const result = await cursor.toArray();
     res.send(result);
